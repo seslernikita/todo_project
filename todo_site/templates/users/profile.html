@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+<div class="row m-3 align-items-stretch">
+    <!-- ЛЕВАЯ КОЛОНКА: профиль -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2>Мой профиль</h2>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    {% if user.profile and user.profile.profile_pic %}
+                    <img src="{{ user.profile.profile_pic.url }}" 
+                        alt="Аватар" 
+                        class="rounded-circle"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                        style="width: 150px; height: 150px; font-size: 3rem;">
+                        {{ user.username|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Имя пользователя:</div>
+                    <div class="col-8">{{ user.username }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Email:</div>
+                    <div class="col-8">{{ user.email|default:"Не указан" }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Имя:</div>
+                    <div class="col-8">{{ user.first_name|default:"Не указано" }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Фамилия:</div>
+                    <div class="col-8">{{ user.last_name|default:"Не указана" }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Дата регистрации:</div>
+                    <div class="col-8">{{ user.date_joined|date:"d.m.Y H:i" }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-4 fw-bold">Последний вход:</div>
+                    <div class="col-8">{{ user.last_login|date:"d.m.Y H:i"|default:"Неизвестно" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: кнопки -->
+    {% if user.is_authenticated and request.user == user %}
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column justify-content-center gap-2">
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'users:edit_profile' %}">
+                    Редактировать профиль
+                </a>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'tasks:task_create' %}">
+                    Создать задачу
+                </a>
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'tasks:task_list' %}">
+                    Мои задачи
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

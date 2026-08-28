@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактирование задачи{% else %}Новая задача{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    {% if form.instance.pk %}
+                        Редактирование задачи #{{ form.instance.id }}
+                    {% else %}
+                        Новая задача
+                    {% endif %}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    
+                    <div class="mt-3 d-flex gap-2">
+                        {% bootstrap_button button_type="submit" content="Сохранить" button_class="btn-primary" %}
+                        <a href="{% url 'tasks:task_list' %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

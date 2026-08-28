@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Мои задачи{% endblock %}
+
+{% block content %}
+    <h1 class="text-center mb-4">Список задач</h1>
+
+    <!-- Список задач -->
+    <div class="list-group">
+        {% for task in task_list %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            {% if task.is_done %}{% else %}{% endif %}
+                            {{ task.title }}
+                        </h5>
+                        {% if task.description %}
+                            <p class="mb-1 text-muted">{{ task.description|truncatewords:15 }}</p>
+                        {% endif %}
+                        {% if task.due_date %}
+                            <small class="text-muted">Срок: {{ task.due_date|date:"d.m.Y H:i" }}</small>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span class="badge {% if task.is_done %}bg-success{% else %}bg-warning{% endif %}">
+                            {% if task.is_done %}Выполнено{% else %}В процессе{% endif %}
+                        </span>
+                    <a href="{% url 'tasks:edit_task' task.pk %}" class="btn btn-sm btn-outline-primary">
+                        Редактировать
+                    </a>
+                    <a href="{% url 'tasks:delete_task' task.pk %}" class="btn btn-sm btn-outline-primary">
+                        Удалить
+                    </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="alert alert-info text-center">
+                <h4 class="alert-heading">Пока нет задач!</h4>
+            </div>
+        {% endfor %}
+        {% if page_obj.has_other_pages %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+                </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Далее</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+    </div>
+{% endblock %}
