@@ -26,6 +26,9 @@
                         <span class="badge {% if task.is_done %}bg-success{% else %}bg-warning{% endif %}">
                             {% if task.is_done %}Выполнено{% else %}В процессе{% endif %}
                         </span>
+                    <a href="{% url 'tasks:complete_task' task.pk %}" class="btn btn-sm btn-outline-primary">
+                        Завершить
+                    </a>
                     <a href="{% url 'tasks:edit_task' task.pk %}" class="btn btn-sm btn-outline-primary">
                         Редактировать
                     </a>

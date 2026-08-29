@@ -11,6 +11,9 @@ urlpatterns = [
         'task/<int:pk>/update/', views.TaskUpdate.as_view(), name='edit_task'
         ),
     path(
+        'task/<int:pk>/complete/', views.complete_task_view, name='complete_task'
+        ),
+    path(
         'task/<int:pk>/delete/', views.TaskDelete.as_view(), name='delete_task'
     ),
 ]

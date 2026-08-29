@@ -1,3 +1,4 @@
+from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.views import generic
 from django.contrib.auth import get_user_model
@@ -71,3 +72,8 @@ class TaskDelete(TaskBase, generic.DeleteView):
     model = Task
     template_name = 'tasks/task_confirm_delete.html'
     success_url = reverse_lazy('tasks:task_list')
+
+def complete_task_view(request, pk):
+    """Пометить задачу выполненной"""
+    Task.objects.filter(id=pk).update(is_done=True)
+    return HttpResponseRedirect(reverse_lazy('tasks:task_list'))
