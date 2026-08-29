@@ -12,6 +12,7 @@
       <div class="card-body">
         <form method="post">
           {% csrf_token %}
+          {% bootstrap_form profile_form %}
           {% bootstrap_form form %}
           {% bootstrap_button button_type="submit" content="Отправить" %}
         </form>
